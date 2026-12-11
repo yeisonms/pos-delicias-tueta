@@ -2,6 +2,11 @@ import type { Order } from "@/types/database";
 
 export type PaymentCategory = "efectivo" | "transferencia" | "credito";
 
+export interface PaymentSplit {
+  method: string;
+  amount: number;
+}
+
 /**
  * Clasifica cualquier nombre de método de pago configurado en el restaurante
  * en una de las 3 bolsas operativas del cuadre de domiciliarios:
@@ -32,6 +37,14 @@ export function classifyPaymentMethod(method: string | null | undefined): Paymen
 }
 
 export function getPaymentBadgeClasses(method: string | null | undefined): string {
+  const normalized = (method || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+  if (normalized.startsWith("mixto")) {
+    return "bg-sky-100 text-sky-800 border-sky-300";
+  }
   const cat = classifyPaymentMethod(method);
   if (cat === "efectivo") {
     return "bg-emerald-100 text-emerald-800 border-emerald-300";

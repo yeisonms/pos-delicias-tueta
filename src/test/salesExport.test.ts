@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { buildSalesExportData } from "@/lib/salesExport";
+import {
+  buildSalesExportData,
+  computeSalesPaymentBreakdown,
+  type OrderPaymentSlice,
+} from "@/lib/salesExport";
 import type { Order } from "@/types/database";
 
 describe("salesExport Excel builder", () => {
@@ -71,5 +75,65 @@ describe("salesExport Excel builder", () => {
     expect(data.detailRows[1][7]).toBe("Laura");
     expect(data.detailRows[2][4]).toBe("Domicilio");
     expect(data.detailRows[2][12]).toBe(25000);
+  });
+
+  it("desglosa correctamente ventas con Pago Mixto usando las filas reales de payments (24k + 24k + 48k mixto = 48k Efectivo / 48k Transferencia)", () => {
+    const baseOrder = {
+      table_id: null,
+      waiter_id: "u1",
+      customer_id: null,
+      client_name: "Cliente",
+      general_notes: null,
+      status: "cerrado" as const,
+      type: "recoger" as const,
+      tip_amount: 0,
+      diner_count: 1,
+      created_at: "2026-12-11T00:15:00Z",
+      closed_at: "2026-12-11T00:16:00Z",
+      invoice_status: "no_facturado",
+      delivery_address: null,
+      delivery_phone: null,
+      delivery_fee: 0,
+      rejection_reason: null,
+      estimated_time: null,
+    };
+
+    const orders: Order[] = [
+      { ...baseOrder, id: "v1", order_number: 41, total_amount: 24000, payment_method: "Efectivo" },
+      { ...baseOrder, id: "v2", order_number: 42, total_amount: 24000, payment_method: "Transferencia" },
+      {
+        ...baseOrder,
+        id: "v3",
+        order_number: 43,
+        total_amount: 48000,
+        payment_method: "Mixto (Efectivo + Transferencia)",
+      },
+    ];
+
+    const paymentsByOrderId: Record<string, OrderPaymentSlice[]> = {
+      v1: [{ order_id: "v1", method: "Efectivo", amount: 24000 }],
+      v2: [{ order_id: "v2", method: "Transferencia", amount: 24000 }],
+      v3: [
+        { order_id: "v3", method: "Efectivo", amount: 24000 },
+        { order_id: "v3", method: "Transferencia", amount: 24000 },
+      ],
+    };
+
+    const kpisBreakdown = computeSalesPaymentBreakdown(orders, paymentsByOrderId);
+    expect(kpisBreakdown.efectivo).toBe(48000);
+    expect(kpisBreakdown.transferencia).toBe(48000);
+    expect(kpisBreakdown.credito).toBe(0);
+
+    const exported = buildSalesExportData({
+      orders,
+      profileMap: { u1: "Laura" },
+      tableMap: {},
+      periodLabel: "2026-12-11",
+      paymentsByOrderId,
+    });
+    expect(exported.totals.totalMoney).toBe(96000);
+    expect(exported.totals.efectivo).toBe(48000);
+    expect(exported.totals.transferencia).toBe(48000);
+    expect(exported.totals.credito).toBe(0);
   });
 });

@@ -15,11 +15,61 @@ function getStatusLabel(status: string): string {
   return "En curso";
 }
 
+export interface OrderPaymentSlice {
+  order_id?: string | null;
+  method: string | null;
+  amount: number;
+}
+
+export interface SalesPaymentBreakdown {
+  efectivo: number;
+  transferencia: number;
+  credito: number;
+}
+
+/**
+ * Calcula los totales reales de Efectivo, Transferencias y Crédito sobre órdenes
+ * cerradas/entregadas usando las filas reales de `payments` (soporta pagos mixtos).
+ * Si una orden heredada no tiene filas en `payments`, usa `o.payment_method` como respaldo.
+ */
+export function computeSalesPaymentBreakdown(
+  orders: Order[],
+  paymentsByOrderId?: Record<string, OrderPaymentSlice[]>
+): SalesPaymentBreakdown {
+  let efectivo = 0;
+  let transferencia = 0;
+  let credito = 0;
+
+  for (const o of orders) {
+    if (!["cerrado", "entregado"].includes(o.status)) continue;
+
+    const orderPayments = paymentsByOrderId?.[o.id];
+    if (orderPayments && orderPayments.length > 0) {
+      for (const p of orderPayments) {
+        const amt = Number(p.amount || 0);
+        const cat = classifyPaymentMethod(p.method);
+        if (cat === "efectivo") efectivo += amt;
+        else if (cat === "credito") credito += amt;
+        else transferencia += amt;
+      }
+    } else {
+      const amt = Number(o.total_amount || 0);
+      const cat = classifyPaymentMethod(o.payment_method);
+      if (cat === "efectivo") efectivo += amt;
+      else if (cat === "credito") credito += amt;
+      else transferencia += amt;
+    }
+  }
+
+  return { efectivo, transferencia, credito };
+}
+
 export interface SalesExportOptions {
   orders: Order[];
   profileMap: Record<string, string>;
   tableMap: Record<string, string>;
   periodLabel: string;
+  paymentsByOrderId?: Record<string, OrderPaymentSlice[]>;
 }
 
 export function buildSalesExportData({
@@ -27,14 +77,12 @@ export function buildSalesExportData({
   profileMap,
   tableMap,
   periodLabel,
+  paymentsByOrderId,
 }: SalesExportOptions) {
   let totalMoney = 0;
   let totalTips = 0;
   let totalDeliveryFees = 0;
   let totalPeople = 0;
-  let efectivo = 0;
-  let transferencia = 0;
-  let credito = 0;
 
   const byType: Record<string, { count: number; total: number }> = {
     mesa: { count: 0, total: 0 },
@@ -53,14 +101,12 @@ export function buildSalesExportData({
       byType[o.type].count += 1;
       byType[o.type].total += amount;
     }
-
-    if (["cerrado", "entregado"].includes(o.status)) {
-      const cat = classifyPaymentMethod(o.payment_method);
-      if (cat === "efectivo") efectivo += amount;
-      else if (cat === "credito") credito += amount;
-      else transferencia += amount;
-    }
   }
+
+  const { efectivo, transferencia, credito } = computeSalesPaymentBreakdown(
+    orders,
+    paymentsByOrderId
+  );
 
   const avgSale = orders.length > 0 ? totalMoney / orders.length : 0;
 

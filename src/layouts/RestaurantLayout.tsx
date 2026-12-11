@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
-import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck, DollarSign, IceCreamCone, BookOpen } from "lucide-react";
+import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck, DollarSign, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -65,9 +65,11 @@ export default function RestaurantLayout() {
               </SheetTrigger>
               <SheetContent side="left" className="w-72 p-0 flex flex-col">
                 <div className="px-5 py-5 border-b border-border bg-pastel-pink/35 flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-pastel-pink flex items-center justify-center text-primary">
-                    <IceCreamCone className="h-4 w-4" />
-                  </div>
+                  <img
+                    src="/logo-tueta.png"
+                    alt="Las Delicias de Tueta"
+                    className="w-9 h-9 rounded-full object-contain bg-white shadow-sm border border-pastel-pink/80 shrink-0"
+                  />
                   <div>
                     <p className="font-headline text-sm font-bold text-primary">Las Delicias de Tueta</p>
                     <p className="text-xs text-muted-foreground">Punto de Venta</p>
@@ -142,7 +144,11 @@ export default function RestaurantLayout() {
               </Button>
             )}
             <div className="flex items-center gap-2">
-              <IceCreamCone className="h-4 w-4 text-pastel-pink" />
+              <img
+                src="/logo-tueta.png"
+                alt="Las Delicias de Tueta"
+                className="w-8 h-8 rounded-full object-contain bg-white shadow-sm ring-1 ring-white/40 shrink-0"
+              />
               <span className="font-headline text-lg font-bold tracking-tight">Las Delicias de Tueta</span>
             </div>
             <nav className="flex items-center gap-1 ml-4">

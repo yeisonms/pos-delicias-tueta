@@ -10,7 +10,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Loader2,
   ShieldAlert,
-  IceCreamCone,
   Mail,
   Lock,
   Eye,
@@ -114,9 +113,11 @@ export default function AuthPage() {
 
         {/* Brand Identity */}
         <div className="relative z-10 flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-card/95 shadow-premium-soft border border-border/60 flex items-center justify-center text-primary">
-            <IceCreamCone className="h-6 w-6" />
-          </div>
+          <img
+            src="/logo-tueta.png"
+            alt="Logo Las Delicias de Tueta"
+            className="w-14 h-14 rounded-full object-contain bg-white shadow-premium-soft border-2 border-white shrink-0"
+          />
           <div>
             <span className="block text-[11px] font-semibold tracking-[0.18em] uppercase text-muted-foreground">
               Heladería y Frutería Artesanal
@@ -127,17 +128,22 @@ export default function AuthPage() {
           </div>
         </div>
 
-        {/* Curated Editorial Photo & Tagline */}
+        {/* Curated Editorial Photo & Official Brand Seal */}
         <div className="relative z-10 my-8 flex flex-col items-center">
-          <div className="w-full max-w-lg rounded-3xl overflow-hidden shadow-premium border border-white/90 bg-white/70 backdrop-blur-sm p-2.5">
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-pink/40">
+          <div className="relative w-full max-w-sm rounded-3xl overflow-visible shadow-premium border border-white/90 bg-white/80 backdrop-blur-sm p-2.5">
+            <div className="relative aspect-[4/4.2] w-full rounded-2xl overflow-hidden bg-pastel-pink/40">
               <img
-                src="/login-heladeria.jpg"
-                alt="Helados artesanales y frutas frescas de Las Delicias de Tueta"
-                className="w-full h-full object-cover"
+                src="/tueta-mascota.jpg"
+                alt="Las Delicias de Tueta — Imagen oficial"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/15 via-transparent to-transparent pointer-events-none" />
             </div>
+            <img
+              src="/logo-tueta.png"
+              alt="Sello oficial Las Delicias de Tueta"
+              className="absolute -bottom-5 -right-5 w-20 h-20 rounded-full object-contain bg-white shadow-premium border-2 border-white"
+            />
           </div>
 
           <div className="mt-8 text-center max-w-md">
@@ -179,9 +185,11 @@ export default function AuthPage() {
 
         {/* Mobile Brand Header */}
         <div className="lg:hidden relative z-10 flex flex-col items-center text-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-card shadow-premium-soft border border-border/70 flex items-center justify-center text-primary mb-3">
-            <IceCreamCone className="h-7 w-7" />
-          </div>
+          <img
+            src="/logo-tueta.png"
+            alt="Logo Las Delicias de Tueta"
+            className="w-24 h-24 rounded-full object-contain bg-white shadow-premium border-2 border-pastel-pink mb-3"
+          />
           <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-muted-foreground">
             Heladería y Frutería Artesanal
           </span>

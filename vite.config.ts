@@ -92,6 +92,14 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && localVercelApiPlugin(mode),
     VitePWA({
       registerType: "autoUpdate",
+      includeAssets: [
+        "favicon.ico",
+        "favicon-32x32.png",
+        "apple-touch-icon.png",
+        "logo-tueta.png",
+        "tueta-mascota.jpg",
+        "og-tueta.jpg",
+      ],
       workbox: {
         navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//],
       },
@@ -110,11 +118,19 @@ export default defineConfig(({ mode }) => ({
             src: "/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
+            purpose: "any",
+          },
+          {
+            src: "/pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
       },

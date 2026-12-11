@@ -117,10 +117,12 @@ export default function StorePage() {
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-gray-200 shadow-sm flex flex-col pt-2">
         <div className="max-w-7xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            {info?.logo_url && (
-              <img src={info.logo_url} alt="Logo" className="w-12 h-12 object-contain rounded-full border border-gray-100 shadow-sm bg-white" />
-            )}
-            <h1 className="text-xl font-bold text-gray-900">{info?.description || "Mi Negocio"}</h1>
+            <img
+              src={info?.logo_url || "/logo-tueta.png"}
+              alt="Logo Las Delicias de Tueta"
+              className="w-12 h-12 object-contain rounded-full border border-gray-100 shadow-sm bg-white shrink-0"
+            />
+            <h1 className="text-xl font-bold text-gray-900">{info?.description || "Las Delicias de Tueta"}</h1>
             <Badge variant={isOpen ? "default" : "destructive"} className="text-[10px] sm:text-xs">
               {isOpen ? "Abierto" : "Cerrado"}
             </Badge>
@@ -240,9 +242,11 @@ export default function StorePage() {
           {/* Col 1 */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              {info?.logo_url && (
-                <img src={info.logo_url} alt="Logo" className="w-16 h-16 object-contain rounded-full bg-white/10 p-1" />
-              )}
+              <img
+                src={info?.logo_url || "/logo-tueta.png"}
+                alt="Logo Las Delicias de Tueta"
+                className="w-16 h-16 object-contain rounded-full bg-white p-0.5 shrink-0"
+              />
               <h2 className="text-xl font-bold leading-tight">{info?.description || "Las Delicias de Tueta"}</h2>
             </div>
             {info?.slogan && (

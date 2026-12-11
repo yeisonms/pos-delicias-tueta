@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { useRestaurantInfo, RestaurantInfo } from "@/hooks/useRestaurantInfo";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import { MessageCircle, Facebook, Instagram, Upload, ImageIcon, Loader2, DollarSign, Percent } from "lucide-react";
+import { MessageCircle, Facebook, Instagram, Upload, Loader2, DollarSign, Percent } from "lucide-react";
 
 interface Props {
   info: RestaurantInfo;
@@ -89,14 +89,11 @@ export function GeneralTab({ info }: Props) {
             className="relative w-32 h-32 rounded-full border-2 border-dashed border-border bg-muted/40 flex items-center justify-center overflow-hidden cursor-pointer hover:border-primary/50 transition-colors mx-auto"
             onClick={() => logoRef.current?.click()}
           >
-            {logoUrl ? (
-              <img src={logoUrl} alt="Logo" className="w-full h-full object-contain bg-white" />
-            ) : (
-              <div className="flex flex-col items-center gap-1 text-muted-foreground text-center px-2">
-                <ImageIcon className="h-6 w-6" />
-                <span className="text-[10px]">Subir Logo</span>
-              </div>
-            )}
+            <img
+              src={logoUrl || "/logo-tueta.png"}
+              alt="Logo Las Delicias de Tueta"
+              className="w-full h-full object-contain bg-white"
+            />
             {uploadingLogo && (
               <div className="absolute inset-0 bg-background/60 flex items-center justify-center">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -104,13 +101,11 @@ export function GeneralTab({ info }: Props) {
             )}
           </div>
           <input ref={logoRef} type="file" accept="image/*" className="hidden" onChange={handleUploadLogo} />
-          {logoUrl && (
-            <div className="flex justify-center mt-2">
-              <Button variant="outline" size="sm" onClick={() => logoRef.current?.click()}>
-                <Upload className="h-3 w-3 mr-1" /> Cambiar logo
-              </Button>
-            </div>
-          )}
+          <div className="flex justify-center mt-2">
+            <Button variant="outline" size="sm" onClick={() => logoRef.current?.click()}>
+              <Upload className="h-3 w-3 mr-1" /> {logoUrl ? "Cambiar logo" : "Subir logo personalizado"}
+            </Button>
+          </div>
         </div>
 
         <Separator />

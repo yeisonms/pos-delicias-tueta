@@ -88,16 +88,12 @@ export function MenuQrTab({ info }: { info: any }) {
                         fgColor={"#000000"}
                         level={"H"} // Maximum Error Correction for overlaying images
                         includeMargin={true}
-                        imageSettings={
-                            info?.logo_url
-                                ? {
-                                    src: info.logo_url,
-                                    height: 60, // ~ 24% of 250 to stay legible and prominent
-                                    width: 60,
-                                    excavate: true,
-                                }
-                                : undefined
-                        }
+                        imageSettings={{
+                            src: info?.logo_url || "/logo-tueta.png",
+                            height: 60, // ~ 24% of 250 to stay legible and prominent
+                            width: 60,
+                            excavate: true,
+                        }}
                     />
                 </div>
 

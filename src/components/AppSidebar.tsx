@@ -1,4 +1,4 @@
-import { Package, Grid3X3, ShoppingCart, LayoutGrid, Settings, IceCreamCone } from "lucide-react";
+import { Package, Grid3X3, ShoppingCart, LayoutGrid, Settings } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
   Sidebar,
@@ -30,9 +30,11 @@ export function AppSidebar() {
         {!collapsed && (
           <div className="px-4 py-5 border-b border-border bg-pastel-pink/30">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-pastel-pink flex items-center justify-center text-primary shrink-0">
-                <IceCreamCone className="h-4 w-4" />
-              </div>
+              <img
+                src="/logo-tueta.png"
+                alt="Las Delicias de Tueta"
+                className="w-9 h-9 rounded-full object-contain bg-white shadow-sm border border-pastel-pink/80 shrink-0"
+              />
               <div>
                 <h2 className="font-headline text-base font-bold tracking-tight text-primary leading-tight">
                   Las Delicias de Tueta

@@ -11,7 +11,6 @@ import {
   LogOut,
   Menu,
   TrendingDown,
-  IceCreamCone,
   Package,
   BookOpen,
 } from "lucide-react";
@@ -189,9 +188,11 @@ export default function AdminLayout() {
               <SheetContent side="left" className="w-72 p-0 flex flex-col">
                 <div className="px-5 py-5 border-b border-border bg-pastel-pink/35">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-pastel-pink flex items-center justify-center text-primary">
-                      <IceCreamCone className="h-4 w-4" />
-                    </div>
+                    <img
+                      src="/logo-tueta.png"
+                      alt="Las Delicias de Tueta"
+                      className="w-9 h-9 rounded-full object-contain bg-white shadow-sm border border-pastel-pink/80 shrink-0"
+                    />
                     <div>
                       <p className="font-headline text-base font-bold text-primary leading-tight">Las Delicias de Tueta</p>
                       <p className="text-xs text-muted-foreground">Panel de gestión</p>
@@ -247,9 +248,11 @@ export default function AdminLayout() {
         <div className="flex items-center h-16 px-6 gap-4 justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-pastel-pink flex items-center justify-center text-primary shadow-sm">
-                <IceCreamCone className="h-5 w-5" />
-              </div>
+              <img
+                src="/logo-tueta.png"
+                alt="Las Delicias de Tueta"
+                className="w-10 h-10 rounded-full object-contain bg-white shadow-sm border border-pastel-pink/80 shrink-0"
+              />
               <span className="font-headline text-xl font-bold text-primary tracking-tight">
                 Las Delicias de Tueta
               </span>

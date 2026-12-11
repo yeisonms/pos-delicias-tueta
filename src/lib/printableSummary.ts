@@ -69,8 +69,9 @@ export function printSaleSummary(params: {
   items: OrderItem[];
   tableName?: string;
   staffName?: string;
+  paymentSplits?: { method: string; amount: number }[];
 }): boolean {
-  const { order, items, tableName, staffName } = params;
+  const { order, items, tableName, staffName, paymentSplits } = params;
   const typeLabel =
     order.type === "mesa"
       ? "Mesas"
@@ -115,6 +116,18 @@ export function printSaleSummary(params: {
     ${order.client_name ? `<div class="row"><span>Cliente:</span><span>${escapeHtml(order.client_name)}</span></div>` : ""}
     ${staffName ? `<div class="row"><span>Atendió:</span><span>${escapeHtml(staffName)}</span></div>` : ""}
     ${order.payment_method ? `<div class="row"><span>Pago:</span><span>${escapeHtml(order.payment_method)}</span></div>` : ""}
+    ${
+      paymentSplits && paymentSplits.length > 1
+        ? paymentSplits
+            .map(
+              (sp) =>
+                `<div class="row-sm"><span>- ${escapeHtml(sp.method)}</span><span>${escapeHtml(
+                  money(sp.amount)
+                )}</span></div>`
+            )
+            .join("")
+        : ""
+    }
     <div class="sep"></div>
     <div class="section">Detalle</div>
     ${itemsHtml || '<div class="sub">Sin ítems detallados</div>'}
