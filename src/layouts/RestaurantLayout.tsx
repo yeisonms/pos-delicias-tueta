@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
-import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck, DollarSign, BookOpen } from "lucide-react";
+import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -13,27 +13,15 @@ import {
   hasAllowedRole,
   getAdminIndexRouteForRole,
 } from "@/lib/roleAccess";
-
-interface MobileNavItem {
-  title: string;
-  url: string;
-  icon: typeof Monitor;
-  emoji: string;
-  allowedRoles?: readonly string[];
-}
+import {
+  getVisibleMobileNavItems,
+  isMobileNavItemActive,
+} from "@/lib/mobileNav";
 
 const desktopTabs = [
   { title: "Mostrador", url: "/restaurant/counter", icon: Monitor },
   { title: "Mesas", url: "/restaurant/tables", icon: UtensilsCrossed },
   { title: "Domicilio", url: "/restaurant/delivery", icon: Truck },
-];
-
-const mobileNavItems: MobileNavItem[] = [
-  { title: "Mesas", url: "/restaurant/tables", icon: UtensilsCrossed, emoji: "🍽️" },
-  { title: "Mostrador", url: "/restaurant/counter", icon: Monitor, emoji: "🛍️" },
-  { title: "Domicilios", url: "/restaurant/delivery", icon: Truck, emoji: "🛵" },
-  { title: "Ventas", url: "/admin/sales", icon: DollarSign, emoji: "💰", allowedRoles: ROUTE_ROLE_GROUPS.OPERATIONS_ADMIN },
-  { title: "Guía de Uso", url: "/admin/guia", icon: BookOpen, emoji: "📖" },
 ];
 
 export default function RestaurantLayout() {
@@ -47,7 +35,7 @@ export default function RestaurantLayout() {
   const pageTitle = currentTab?.title ?? "Órdenes";
 
   const visibleMobileItems = useMemo(() =>
-    mobileNavItems.filter(item => !item.allowedRoles || (role && item.allowedRoles.includes(role))),
+    getVisibleMobileNavItems(role),
     [role]
   );
 
@@ -75,16 +63,15 @@ export default function RestaurantLayout() {
                     <p className="text-xs text-muted-foreground">Punto de Venta</p>
                   </div>
                 </div>
-                <nav className="flex-1 py-2">
+                <nav className="flex-1 py-2 px-2 space-y-1 overflow-y-auto">
                   {visibleMobileItems.map((item) => {
-                    const isActive = location.pathname.startsWith(item.url);
-                    const Icon = item.icon;
+                    const isActive = isMobileNavItemActive(item, location.pathname);
                     return (
                       <button
                         key={item.url}
                         onClick={() => { navigate(item.url); setDrawerOpen(false); }}
-                        className={`w-full flex items-center gap-3 px-5 py-3.5 text-left text-base transition-colors ${isActive
-                          ? "bg-primary text-primary-foreground font-semibold rounded-lg mx-2 w-auto"
+                        className={`w-full flex items-center gap-3 px-4 py-3 text-left text-base rounded-lg transition-colors ${isActive
+                          ? "bg-primary text-primary-foreground font-semibold"
                           : "text-foreground hover:bg-muted"
                           }`}
                       >

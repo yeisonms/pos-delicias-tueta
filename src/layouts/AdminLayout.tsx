@@ -19,6 +19,10 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DeliveryNotificationsBell } from "@/components/DeliveryNotificationsBell";
 import { ROUTE_ROLE_GROUPS, hasAllowedRole } from "@/lib/roleAccess";
+import {
+  getVisibleMobileNavItems,
+  isMobileNavItemActive,
+} from "@/lib/mobileNav";
 
 interface NavSection {
   title: string;
@@ -133,15 +137,6 @@ const subTabs: Record<string, SubTabItem[]> = {
   ],
 };
 
-const mobileNavItems = [
-  { title: "Mostrador", url: "/restaurant/counter", icon: ShoppingCart, emoji: "🛍️" },
-  { title: "Mesas", url: "/restaurant/tables", icon: UtensilsCrossed, emoji: "🍽️" },
-  { title: "Domicilios", url: "/restaurant/delivery", icon: UtensilsCrossed, emoji: "🛵" },
-  { title: "Inventario", url: "/admin/insumos", icon: Package, emoji: "📦", allowedRoles: ROUTE_ROLE_GROUPS.OPERATIONS_ADMIN },
-  { title: "Ventas", url: "/admin/sales", icon: DollarSign, emoji: "💰", allowedRoles: ROUTE_ROLE_GROUPS.OPERATIONS_ADMIN },
-  { title: "Guía de Uso", url: "/admin/guia", icon: BookOpen, emoji: "📖" },
-];
-
 export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -156,7 +151,7 @@ export default function AdminLayout() {
   );
 
   const visibleMobileItems = useMemo(() =>
-    mobileNavItems.filter(item => !item.allowedRoles || (role && item.allowedRoles.includes(role))),
+    getVisibleMobileNavItems(role),
     [role]
   );
 
@@ -199,15 +194,15 @@ export default function AdminLayout() {
                     </div>
                   </div>
                 </div>
-                <nav className="flex-1 py-2 overflow-y-auto">
+                <nav className="flex-1 py-2 px-2 space-y-1 overflow-y-auto">
                   {visibleMobileItems.map((item) => {
-                    const isActive = location.pathname.startsWith(item.url);
+                    const isActive = isMobileNavItemActive(item, location.pathname);
                     return (
                       <button
                         key={item.url}
                         onClick={() => { navigate(item.url); setDrawerOpen(false); }}
-                        className={`w-full flex items-center gap-3 px-5 py-3.5 text-left text-base transition-colors ${isActive
-                          ? "bg-primary text-primary-foreground font-semibold rounded-lg mx-2 w-auto"
+                        className={`w-full flex items-center gap-3 px-4 py-3 text-left text-base rounded-lg transition-colors ${isActive
+                          ? "bg-primary text-primary-foreground font-semibold"
                           : "text-foreground hover:bg-muted"
                           }`}
                       >
