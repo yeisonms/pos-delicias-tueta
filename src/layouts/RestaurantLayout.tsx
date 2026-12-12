@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
-import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck } from "lucide-react";
+import { LogOut, ArrowLeft, Menu, RefreshCw, UtensilsCrossed, Monitor, Truck, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
